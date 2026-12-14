@@ -1,0 +1,54 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Soundboard">
+<meta name="theme-color" content="#f3eee2"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css"><title>Christmas Soundboard · SWSK PROMAX</title></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM16.5 5H19v14h-2.5z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM7.5 5H5v14h2.5z"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 11-5 5H5a7 7 0 107-7z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h2v2H9zM13 6h2v2h-2zM9 11h2v2H9zM13 11h2v2h-2zM9 16h2v2H9zM13 16h2v2h-2z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 17.5V20h2.5L17.8 8.7l-2.5-2.5zM19.7 6.8a1 1 0 000-1.4l-1.1-1.1a1 1 0 00-1.4 0l-1 1 2.5 2.5z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 4h6l1 2H8v0H5V6h3z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.600 5.600 6.100.7-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.7z"/></symbol></defs></svg>
+<div id="app">
+<header><div class="brand"><img id="logo" class="logo" src="https://pub-3d4ce6089b0d434591154a2f1344b9fb.r2.dev/icon.webp" alt="" onerror="var t=+this.dataset.t||0;this.dataset.t=t+1;var f=['icons/logo.webp','icons/logo.png'];if(t<2)this.src=f[t];else{this.hidden=true;this.nextElementSibling.hidden=false}"><span class="logo ph" hidden>LOGO</span>
+<div class="bt"><b>Christmas Soundboard</b><small>by swskpromax</small></div></div><span id="pill" class="pill">STOPPED</span></header>
+<div id="toast"></div>
+<div id="dlg" hidden><div class="box"><small id="dTag">DANCE</small><b id="dTitle">เปิดเพลงเต้น?</b><p id="dname"></p><p class="note" id="dNote"></p><button id="dNo" class="k">ยกเลิก — เล่นต่อ</button><button id="dYes" class="au">ยืนยัน</button></div></div>
+<main>
+<section id="v-stage" class="view on">
+ <div class="card" id="card">
+  <div class="meta"><span id="num"></span><span id="rdy"></span></div>
+  <div class="discwrap"><div class="disc" aria-hidden="true"><div class="spin" id="spin"></div><div class="hole"><b id="holeTxt">&#8212;</b></div></div></div>
+  <div class="info"><svg id="scales" class="scales" viewBox="0 0 98 108" aria-hidden="true"></svg>
+   <div class="ti"><div id="title"></div><div id="up"></div></div>
+   <svg class="scales mirror" viewBox="0 0 98 108" aria-hidden="true"><use href="#sx-all"/></svg></div>
+  <div class="prog"><div id="bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="row tm"><span id="pos">0:00</span><span id="dur">0:00</span></div></div>
+ </div>
+ <div class="deck">
+  <div class="d-row t">
+   <button id="bPrev" class="k" aria-label="Previous"><svg class="i"><use href="#i-prev"/></svg><span>PREV</span></button>
+   <button id="bStart" class="g" aria-label="Play"><svg class="i"><use href="#i-play"/></svg><span>PLAY</span></button>
+   <button id="bNext" class="au" aria-label="Next"><svg class="i"><use href="#i-next"/></svg><span>NEXT</span></button>
+  </div>
+  <div class="d-row e">
+   <button id="bDance" class="dn"><svg class="i"><use href="#i-star"/></svg>DANCE</button>
+  </div>
+ </div>
+</section>
+<section id="v-list" class="view">
+ <p class="note hint">กดค้างที่เพลงแล้วลากขึ้น–ลงเพื่อจัดลำดับใหม่</p>
+ <div class="sec"><span>เพลงประกอบการแสดง</span><label class="btn g sm"><svg class="i"><use href="#i-plus"/></svg>เพิ่ม<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac" multiple hidden></label></div><ul id="list"></ul>
+ <div class="sec"><span>เพลงเต้น (DANCE)</span><label class="btn g sm"><svg class="i"><use href="#i-plus"/></svg>เพิ่ม<input id="dfile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac" multiple hidden></label></div><ul id="dlist"></ul>
+ <button id="bClear" class="o">ลบทั้งหมด</button></section>
+<section id="v-check" class="view"><div id="sum" class="sum"></div><button id="bCheck" class="au">RUN SOUND CHECK</button><ul id="chk"></ul></section>
+
+</main>
+<nav><button data-v="stage" class="on">STAGE</button><button data-v="list">PLAYLIST</button><button data-v="check">CHECK</button></nav>
+</div><script type="module" src="js/app.js"></script></body></html>
