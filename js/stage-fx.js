@@ -30,7 +30,7 @@ export function initStageFx(eng){
   let b=0;if(burst.on){const x=(now-burst.start)/BURST;if(x>=1)burst.on=false;else b=burst.from*Math.pow(1-x,3)}
   if(card.offsetParent){spin.style.transform=`rotate(${rot+b}deg)`;drawScales()}
   if(playing||vel>0||burst.on)raf=requestAnimationFrame(frame);else last=0}
- const kick=()=>{if(!reduce&&!raf){last=0;raf=requestAnimationFrame(frame)}};
+ const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(frame)}};
  function onState(){
   const dance=eng.nMain>0&&eng.cur>=eng.nMain;
   card.classList.toggle('is-playing',eng.status==='PLAYING');card.classList.toggle('is-dance',dance);
